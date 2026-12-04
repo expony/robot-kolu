@@ -1,0 +1,6 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: robot_kolu_gazebo
+    relative_path: urdf/robot_kolu.urdf.xacro
+  srdf:
+    relative_path: config/robot_kolu.srdf

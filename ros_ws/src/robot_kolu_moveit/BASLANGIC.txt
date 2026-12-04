@@ -1,0 +1,103 @@
+ROBOT KOLU | MoveIt 2 ve RViz
+
+Bu paketi çalışan Gazebo projesinin src/ klasörüne çıkar.
+Gazebo'yu açık bırak. Ayrı bir Ubuntu terminalinde, colcon çalışma
+klasörünün kökünden şu komutları çalıştır:
+
+    source /opt/ros/jazzy/setup.bash
+    sudo apt install ros-jazzy-moveit ros-jazzy-moveit-servo
+    source install/setup.bash
+    colcon build --packages-select robot_kolu_moveit
+    source install/setup.bash
+    QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 ros2 launch robot_kolu_moveit planning.launch.py
+
+RViz'de MotionPlanning > Planning ekranında:
+- Planning Group: arm
+- Start State: <current>
+- Goal State: kontrol_pozu
+- Önce Plan'a bas. Yol görünüyorsa Execute ile Gazebo'ya gönder.
+- baslangic hedefi ile kolu geri getir.
+- gripper grubunda acik_44_mm ve kapali_4_mm hedefleri var.
+
+Gazebo ile MoveIt aynı ROS_DOMAIN_ID değerinde olmalı. Gazebo'nun
+denetleyicileri ve /clock yayını çalışırken MoveIt gerekli durum ve
+eylem bilgilerini mevcut süreçlerden alır. MoveIt ikinci bir robot veya
+denetleyici başlatmaz.
+
+İlk paket yaklaşık çarpışma geometrisiyle robotun kendi parçalarını
+kontrol edecek şekilde ayarlandı. Gazebo'daki yer ve cisimler MoveIt
+sahnesine kendiliğinden aktarılmaz.
+
+Kartezyen sürüş testi
+
+Eski sürüm kuruluysa yeni Robot_MoveIt.zip dosyasını Ubuntu ev
+klasörüne kopyala. Çalışma alanının kökünden paketi güncelle ve derle:
+
+    cd ~/Robot_Gazebo_WS
+    unzip -o ~/Robot_MoveIt.zip -d src
+    source /opt/ros/jazzy/setup.bash
+    sudo apt install ros-jazzy-moveit-servo
+    source install/setup.bash
+    colcon build --packages-select robot_kolu_moveit
+    source install/setup.bash
+
+Gazebo'yu açık bırak. Çalışan planning.launch.py oturumunu Ctrl+C ile
+durdur. Paketin 0.2.0 sürümünü derleyip source install/setup.bash
+çalıştırdıktan sonra Servo'yu önce önizleme modunda aç:
+
+    ros2 launch robot_kolu_moveit planning.launch.py mode:=servo_preview rviz:=false
+
+Aynı çalışma alanında ayrı bir terminalde ROS ve install/setup.bash
+ortamlarını yükleyip şu kısa denemeyi çalıştır:
+
+    ros2 run robot_kolu_moveit servo_jog x+
+
+Bu modda Servo yörüngeleri /servo_node/preview_trajectory konusuna gider.
+Gazebo'daki kol hareket etmez. Servo durumu /servo_node/status üzerinden
+izlenebilir. Sonra Servo oturumunu durdurup Gazebo sürüşüyle yeniden aç:
+
+    ros2 launch robot_kolu_moveit planning.launch.py mode:=servo rviz:=false
+
+Ayrı terminalde kolu simülasyonda yaklaşık 7,5 mm +X yönünde sürmek için:
+
+    ros2 run robot_kolu_moveit servo_jog x+ --apply
+
+Servo modu açıkken RViz'den plan çalıştırma kapalıdır. Normal planlama ve
+Execute moduna dönmek için planning.launch.py dosyasını mode:=plan ile
+yeniden başlat. Servo ayarları çarpışma, eklem sınırı ve tekillik
+kontrollerini etkinleştirir. Tekilliğe yaklaşırken yavaşlama, durma ve
+normal poza dönünce komut üretme önizleme modunda doğrulandı.
+
+Robot kontrol paneli
+
+Yeni ZIP'i kopyalayıp paketi yukarıdaki güncelleme komutlarıyla derle.
+Ubuntu'da panelin pencere kütüphanesini yükle:
+
+    sudo apt install python3-tk
+
+Gazebo çalışırken Servo önizleme modundaysa, ortamı yüklediğin komut
+terminalinden paneli aç:
+
+    ros2 run robot_kolu_moveit robot_panel
+
+Panelde Servo’ya bağlan düğmesine bas ve X/Y/Z düğmelerinden birini
+basılı tut. Panel eklem açılarını, ölçülen çene açıklığını ve Servo
+durumunu gösterir. Komut önizleme kanalına gider ve çene düğmeleri kapalıdır.
+
+Gazebo'da sürmek için önizleme panelini kapat ve Servo oturumunu Ctrl+C
+ile durdur. Servo'yu ve paneli ayrı terminallerde şöyle başlat:
+
+    ros2 launch robot_kolu_moveit planning.launch.py mode:=servo rviz:=false
+    ros2 run robot_kolu_moveit robot_panel --apply
+
+Panelde Servo’ya bağlan düğmesine bas. Yön düğmesi bırakıldığında veya
+fare düğmeden çıktığında sürüş komutu kesilir. Tek basış en çok iki saniye
+sürer. Durdur veya Esc panelin sürüşünü keser ve devam eden çene hedefini
+iptal etmeyi ister. Panel Gazebo simülasyonu için hazırlanmıştır.
+
+Gazebo sürüşünde Servo aday yörüngeleri önce servo_guard düğümüne gönderir.
+Düğüm ölçülen altı eklemden 0,06 radyan dışına çıkan hedefi engeller ve küçük
+hareketin orta ve bitiş durumlarını MoveIt çarpışma sahnesinde denetler.
+Engellenen hareket panelde görünür. Yeniden sürmek için nedeni kontrol edip
+Servo oturumunu yeniden başlat. Normal Plan ve Execute modu aynı şekilde
+çalışır. Jazzy Servo Kartezyen komutlar için ayarlı KDL çözücüsünü kullanır.

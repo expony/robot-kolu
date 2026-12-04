@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="robot_lab">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="lab_physics" type="ignored">
+      <max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <light name="work_light" type="directional">
+      <pose>0 0 5 0 0 0</pose><cast_shadows>true</cast_shadows>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.22 0.22 0.22 1</specular>
+      <direction>-0.4 0.2 -1</direction>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="surface">
+        <collision name="collision"><geometry><box><size>6 6 0.1</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>6 6 0.1</size></box></geometry>
+          <material><ambient>0.34 0.37 0.40 1</ambient><diffuse>0.47 0.50 0.54 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

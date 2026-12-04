@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<robot name="robot_kolu">
+  <group name="arm"><chain base_link="base_link" tip_link="tool0"/></group>
+  <group name="gripper">
+    <joint name="left_jaw"/>
+    <joint name="right_jaw"/>
+  </group>
+  <group_state name="baslangic" group="arm">
+    <joint name="j1_base" value="0"/>
+    <joint name="j2_shoulder" value="0"/>
+    <joint name="j3_elbow" value="0"/>
+    <joint name="j4_wrist_roll" value="0"/>
+    <joint name="j5_wrist_pitch" value="0"/>
+    <joint name="j6_tool_roll" value="0"/>
+  </group_state>
+  <group_state name="kontrol_pozu" group="arm">
+    <joint name="j1_base" value="0.12"/>
+    <joint name="j2_shoulder" value="-0.1"/>
+    <joint name="j3_elbow" value="0.2"/>
+    <joint name="j4_wrist_roll" value="0.1"/>
+    <joint name="j5_wrist_pitch" value="-0.15"/>
+    <joint name="j6_tool_roll" value="0.1"/>
+  </group_state>
+  <group_state name="acik_44_mm" group="gripper"><joint name="left_jaw" value="0.0"/></group_state>
+  <group_state name="kapali_4_mm" group="gripper"><joint name="left_jaw" value="0.02"/></group_state>
+  <end_effector name="parallel_gripper" parent_link="tool0" group="gripper" parent_group="arm"/>
+  <!-- The joint housings and slide guides overlap their direct neighbors. -->
+  <disable_collisions link1="base_link" link2="shoulder" reason="Adjacent"/>
+  <disable_collisions link1="shoulder" link2="upper_arm" reason="Adjacent"/>
+  <disable_collisions link1="upper_arm" link2="forearm" reason="Adjacent"/>
+  <disable_collisions link1="forearm" link2="wrist_roll" reason="Adjacent"/>
+  <disable_collisions link1="wrist_roll" link2="wrist_pitch" reason="Adjacent"/>
+  <disable_collisions link1="wrist_pitch" link2="gripper" reason="Adjacent"/>
+  <disable_collisions link1="gripper" link2="left_finger" reason="Adjacent"/>
+  <disable_collisions link1="gripper" link2="right_finger" reason="Adjacent"/>
+  <!-- The parallel guides keep the two jaw bodies at least 4 mm apart through their full travel. -->
+  <disable_collisions link1="left_finger" link2="right_finger" reason="Never"/>
+</robot>

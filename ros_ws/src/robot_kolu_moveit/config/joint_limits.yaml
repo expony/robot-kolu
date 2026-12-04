@@ -1,0 +1,38 @@
+default_velocity_scaling_factor: 0.2
+default_acceleration_scaling_factor: 0.2
+joint_limits:
+  j1_base:
+    has_velocity_limits: true
+    max_velocity: 0.35
+    has_acceleration_limits: true
+    max_acceleration: 0.45
+  j2_shoulder:
+    has_velocity_limits: true
+    max_velocity: 0.35
+    has_acceleration_limits: true
+    max_acceleration: 0.45
+  j3_elbow:
+    has_velocity_limits: true
+    max_velocity: 0.35
+    has_acceleration_limits: true
+    max_acceleration: 0.45
+  j4_wrist_roll:
+    has_velocity_limits: true
+    max_velocity: 0.35
+    has_acceleration_limits: true
+    max_acceleration: 0.45
+  j5_wrist_pitch:
+    has_velocity_limits: true
+    max_velocity: 0.35
+    has_acceleration_limits: true
+    max_acceleration: 0.45
+  j6_tool_roll:
+    has_velocity_limits: true
+    max_velocity: 0.35
+    has_acceleration_limits: true
+    max_acceleration: 0.45
+  left_jaw:
+    has_velocity_limits: true
+    max_velocity: 0.01
+    has_acceleration_limits: true
+    max_acceleration: 0.025

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Physically approximate Gazebo model. Masses and drive limits are for simulation only. -->
+<robot name="robot_kolu" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="controllers_file" default="$(find robot_kolu_gazebo)/config/controllers.yaml"/>
+  <xacro:arg name="jaw_physics_clearance" default="0.0"/>
+  <xacro:property name="jaw_clearance" value="$(arg jaw_physics_clearance)"/>
+  <material name="orange"><color rgba="0.92 0.31 0.06 1"/></material>
+  <material name="charcoal"><color rgba="0.19 0.23 0.28 1"/></material>
+  <link name="base_link">
+    <inertial><origin xyz="0 0 0.0336615244" rpy="0 0 0"/><mass value="6.5"/><inertia ixx="0.0417969607" ixy="0" ixz="0" iyy="0.0417969607" iyz="0" izz="0.0777247429"/></inertial>
+    <visual><origin xyz="0 0 0.01" rpy="0 0 0"/><geometry><cylinder radius="0.17" length="0.02"/></geometry><material name="charcoal"/></visual>
+    <visual><origin xyz="0 0 0.046" rpy="0 0 0"/><geometry><cylinder radius="0.146" length="0.052"/></geometry><material name="charcoal"/></visual>
+      <collision><origin xyz="0 0 0.01" rpy="0 0 0"/><geometry><cylinder radius="0.17" length="0.02"/></geometry></collision>
+    <collision><origin xyz="0 0 0.046" rpy="0 0 0"/><geometry><cylinder radius="0.146" length="0.052"/></geometry></collision>
+  </link>
+  <link name="shoulder">
+    <inertial><origin xyz="0.0162383917 0 0.113035149" rpy="0 0 0"/><mass value="4"/><inertia ixx="0.0254893658" ixy="0" ixz="-0.00250323126" iyy="0.0257325465" iyz="-3.72855189e-14" izz="0.0135501045"/></inertial>
+    <visual><origin xyz="0 0 0.015" rpy="0 0 0"/><geometry><cylinder radius="0.108" length="0.03"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.0125 0 0.094" rpy="0 0.176708856 0"/><geometry><cylinder radius="0.057" length="0.142214627"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.025 0 0.164" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.078" length="0.139"/></geometry><material name="orange"/></visual>
+      <collision><origin xyz="0 0 0.015" rpy="0 0 0"/><geometry><cylinder radius="0.108" length="0.03"/></geometry></collision>
+    <collision><origin xyz="0.0125 0 0.094" rpy="0 0.176708856 0"/><geometry><cylinder radius="0.057" length="0.142214627"/></geometry></collision>
+    <collision><origin xyz="0.025 0 0.164" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.078" length="0.139"/></geometry></collision>
+  </link>
+  <link name="upper_arm">
+    <inertial><origin xyz="-0.0528154004 -0.0408507838 0.171085784" rpy="0 0 0"/><mass value="3.3"/><inertia ixx="0.0727703658" ixy="0.0000316053638" ixz="0.0211867183" iyy="0.0798105387" iyz="-0.000102379768" izz="0.010680376"/></inertial>
+    <visual><origin xyz="-0.0585 -0.041 0.1895" rpy="0 0.299425715 -3.141592654"/><geometry><cylinder radius="0.047" length="0.396648459"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.041 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.066" length="0.082"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="-0.117 -0.04 0.379" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.052" length="0.08"/></geometry><material name="orange"/></visual>
+      <collision><origin xyz="-0.0585 -0.041 0.1895" rpy="0 0.299425715 -3.141592654"/><geometry><cylinder radius="0.047" length="0.396648459"/></geometry></collision>
+    <collision><origin xyz="0 -0.041 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.066" length="0.082"/></geometry></collision>
+    <collision><origin xyz="-0.117 -0.04 0.379" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.052" length="0.08"/></geometry></collision>
+  </link>
+  <link name="forearm">
+    <inertial><origin xyz="0.0978855436 0.037 0" rpy="0 0 0"/><mass value="2.2"/><inertia ixx="0.00191463713" ixy="4.81482486e-35" ixz="1.63808759e-12" iyy="0.0231913836" iyz="4.79244973e-14" izz="0.0229577235"/></inertial>
+    <visual><origin xyz="0.1375 0.037 0" rpy="0 1.570796327 0"/><geometry><cylinder radius="0.038" length="0.275"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0.037 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.055" length="0.073"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.287 0.037 0" rpy="0 1.570796327 0"/><geometry><cylinder radius="0.029" length="0.037"/></geometry><material name="orange"/></visual>
+      <collision><origin xyz="0.1375 0.037 0" rpy="0 1.570796327 0"/><geometry><cylinder radius="0.038" length="0.275"/></geometry></collision>
+    <collision><origin xyz="0 0.037 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.055" length="0.073"/></geometry></collision>
+    <collision><origin xyz="0.287 0.037 0" rpy="0 1.570796327 0"/><geometry><cylinder radius="0.029" length="0.037"/></geometry></collision>
+  </link>
+  <link name="wrist_roll">
+    <inertial><origin xyz="0.0706687422 0 0" rpy="0 0 0"/><mass value="1.05"/><inertia ixx="0.00100226193" ixy="0" ixz="2.26168433e-14" iyy="0.00163767777" iyz="-7.4800722e-15" izz="0.00167414753"/></inertial>
+    <visual><origin xyz="0.043 0 0" rpy="0 1.570796327 0"/><geometry><cylinder radius="0.038" length="0.086"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.09 0 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.046" length="0.084"/></geometry><material name="orange"/></visual>
+      <collision><origin xyz="0.043 0 0" rpy="0 1.570796327 0"/><geometry><cylinder radius="0.038" length="0.086"/></geometry></collision>
+    <collision><origin xyz="0.09 0 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.046" length="0.084"/></geometry></collision>
+  </link>
+  <link name="wrist_pitch">
+    <inertial><origin xyz="0.0444038147 -0.0227860908 -0.0611309399" rpy="0 0 0"/><mass value="0.8"/><inertia ixx="0.00219935078" ixy="0.00000759870693" ixz="0.00117104069" iyy="0.00304055019" iyz="-0.0000104611755" izz="0.00132051769"/></inertial>
+    <visual><origin xyz="0.039 -0.023 -0.0475" rpy="0 2.454145915 0"/><geometry><cylinder radius="0.032" length="0.122918672"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 -0.022 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.038" length="0.043"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.078 -0.023 -0.115" rpy="0 0 0"/><geometry><cylinder radius="0.042" length="0.058"/></geometry><material name="orange"/></visual>
+      <collision><origin xyz="0.039 -0.023 -0.0475" rpy="0 2.454145915 0"/><geometry><cylinder radius="0.032" length="0.122918672"/></geometry></collision>
+    <collision><origin xyz="0 -0.022 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.038" length="0.043"/></geometry></collision>
+    <collision><origin xyz="0.078 -0.023 -0.115" rpy="0 0 0"/><geometry><cylinder radius="0.042" length="0.058"/></geometry></collision>
+  </link>
+  <link name="gripper">
+    <inertial><origin xyz="0 0 -0.0275054472" rpy="0 0 0"/><mass value="0.52"/><inertia ixx="0.000305050913" ixy="0" ixz="0" iyy="0.000613398881" iyz="0" izz="0.000741927642"/></inertial>
+    <visual><origin xyz="0 0 -0.006" rpy="0 0 0"/><geometry><cylinder radius="0.036" length="0.012"/></geometry><material name="charcoal"/></visual>
+    <visual><origin xyz="0 0 -0.031" rpy="0 0 0"/><geometry><box size="0.116 0.072 0.036"/></geometry><material name="charcoal"/></visual>
+      <collision><origin xyz="0 0 -0.006" rpy="0 0 0"/><geometry><cylinder radius="0.036" length="0.012"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.031" rpy="0 0 0"/><geometry><box size="0.116 0.072 0.036"/></geometry></collision>
+  </link>
+  <link name="tool0"/>
+  <link name="left_finger">
+    <inertial><origin xyz="-0.011223301 0 0.027868932" rpy="0 0 0"/><mass value="0.1"/><inertia ixx="0.0000398537837" ixy="0" ixz="0.0000024626355" iyy="0.0000384026809" iyz="0" izz="0.0000107543988"/></inertial>
+    <visual><origin xyz="-0.014 0 0.048" rpy="0 0 0"/><geometry><box size="0.028 0.036 0.01"/></geometry><material name="charcoal"/></visual>
+    <visual><origin xyz="-0.01 0 0.019" rpy="0 0 0"/><geometry><box size="0.02 0.022 0.052"/></geometry><material name="charcoal"/></visual>
+      <collision><origin xyz="-0.014 0 0.048" rpy="0 0 0"/><geometry><box size="0.028 0.036 0.01"/></geometry></collision>
+    <collision><origin xyz="-0.01 0 0.019" rpy="0 0 0"/><geometry><box size="0.02 0.022 0.052"/></geometry></collision>
+  </link>
+  <link name="right_finger">
+    <inertial><origin xyz="0.011223301 0 0.027868932" rpy="0 0 0"/><mass value="0.1"/><inertia ixx="0.0000398537837" ixy="0" ixz="-0.0000024626355" iyy="0.0000384026809" iyz="0" izz="0.0000107543988"/></inertial>
+    <visual><origin xyz="0.014 0 0.048" rpy="0 0 0"/><geometry><box size="0.028 0.036 0.01"/></geometry><material name="charcoal"/></visual>
+    <visual><origin xyz="0.01 0 0.019" rpy="0 0 0"/><geometry><box size="0.02 0.022 0.052"/></geometry><material name="charcoal"/></visual>
+      <collision><origin xyz="0.014 0 0.048" rpy="0 0 0"/><geometry><box size="0.028 0.036 0.01"/></geometry></collision>
+    <collision><origin xyz="0.01 0 0.019" rpy="0 0 0"/><geometry><box size="0.02 0.022 0.052"/></geometry></collision>
+  </link>
+  <joint name="j1_base" type="revolute">
+    <parent link="base_link"/><child link="shoulder"/>
+    <origin xyz="0 0 0.072" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.967059728" upper="2.967059728" effort="35" velocity="0.35"/>
+    <dynamics damping="0.15" friction="0"/>
+  </joint>
+  <joint name="j2_shoulder" type="revolute">
+    <parent link="shoulder"/><child link="upper_arm"/>
+    <origin xyz="0.025 -0.07 0.164" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.745329252" upper="1.745329252" effort="65" velocity="0.35"/>
+    <dynamics damping="0.15" friction="0"/>
+  </joint>
+  <joint name="j3_elbow" type="revolute">
+    <parent link="upper_arm"/><child link="forearm"/>
+    <origin xyz="-0.117 0 0.379" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.181661565" upper="2.181661565" effort="50" velocity="0.35"/>
+    <dynamics damping="0.15" friction="0"/>
+  </joint>
+  <joint name="j4_wrist_roll" type="revolute">
+    <parent link="forearm"/><child link="wrist_roll"/>
+    <origin xyz="0.306 0.037 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.967059728" upper="2.967059728" effort="20" velocity="0.35"/>
+    <dynamics damping="0.15" friction="0"/>
+  </joint>
+  <joint name="j5_wrist_pitch" type="revolute">
+    <parent link="wrist_roll"/><child link="wrist_pitch"/>
+    <origin xyz="0.09 -0.042 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.919862177" upper="1.919862177" effort="13" velocity="0.35"/>
+    <dynamics damping="0.15" friction="0"/>
+  </joint>
+  <joint name="j6_tool_roll" type="revolute">
+    <parent link="wrist_pitch"/><child link="gripper"/>
+    <origin xyz="0.078 -0.023 -0.144" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.967059728" upper="2.967059728" effort="8" velocity="0.35"/>
+    <dynamics damping="0.15" friction="0"/>
+  </joint>
+  <joint name="tool_fixed" type="fixed">
+    <parent link="gripper"/><child link="tool0"/>
+    <origin xyz="0 0 -0.104" rpy="0 0 0"/>
+  </joint>
+  <joint name="left_jaw" type="prismatic">
+    <parent link="gripper"/><child link="left_finger"/>
+    <origin xyz="-0.022 0 -0.104" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="${-float(jaw_clearance)}" upper="${0.02 + float(jaw_clearance)}" effort="15" velocity="0.01"/>
+    <dynamics damping="3" friction="0"/>
+  </joint>
+  <joint name="right_jaw" type="prismatic">
+    <parent link="gripper"/><child link="right_finger"/>
+    <origin xyz="0.022 0 -0.104" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="${-float(jaw_clearance)}" upper="${0.02 + float(jaw_clearance)}" effort="15" velocity="0.01"/>
+    <mimic joint="left_jaw" multiplier="1" offset="0"/>
+    <dynamics damping="3" friction="0"/>
+  </joint>
+  <link name="world"/>
+  <joint name="world_anchor" type="fixed">
+    <parent link="world"/><child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <ros2_control name="RobotKoluGazebo" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <joint name="j1_base">
+      <command_interface name="position"><param name="min">-2.967059728</param><param name="max">2.967059728</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j2_shoulder">
+      <command_interface name="position"><param name="min">-1.745329252</param><param name="max">1.745329252</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j3_elbow">
+      <command_interface name="position"><param name="min">-2.181661565</param><param name="max">2.181661565</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j4_wrist_roll">
+      <command_interface name="position"><param name="min">-2.967059728</param><param name="max">2.967059728</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j5_wrist_pitch">
+      <command_interface name="position"><param name="min">-1.919862177</param><param name="max">1.919862177</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="j6_tool_roll">
+      <command_interface name="position"><param name="min">-2.967059728</param><param name="max">2.967059728</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_jaw">
+      <command_interface name="position"><param name="min">0</param><param name="max">0.02</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_jaw">
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers_file)</parameters>
+      <hold_joints>true</hold_joints>
+      <position_proportional_gain>0.4</position_proportional_gain>
+    </plugin>
+  </gazebo>
+</robot>
